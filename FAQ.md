@@ -5,3 +5,6 @@ Hör av dig till [@marcusosterberg via Twitter](https://twitter.com/marcusosterb
 
 ## Vill du sponsra med drift av projektet som publik tjänst?
 Kontakta [@marcusosterberg via Twitter](https://twitter.com/marcusosterberg).
+
+## Hur aktiverar jag sitemaps i Sitevision CMS?
+Det finns en kryssruta för att aktivera sitemaps. Kolla in [dokumentationen för version 4](http://help.sitevision.se/SiteVision_4_0/siteSearchHelp.html).
