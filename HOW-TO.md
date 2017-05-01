@@ -3,12 +3,19 @@ Här följer en handledning i hur man går tillväga för att köra koden från 
 ## 1. Säkerställ att du har Python på datorn
 Det här projektet förutsätter att datorn har Python version 3.5 eller nyare. Snabbaste knepet för att kolla om du redan har Python installerat är att på Windows starta programmet CMD, eller Linux/Mac starta terminalen, skriva *python* och klicka på Enter. Då kommer du få reda på om du har Python eller inte. Har du Python behöver du säkerställa att det är minst version 3.5.
 
-Saknar du Python eller har 2.x behöver du ladda ner och installera den senaste varianten från [Python.org](https://www.python.org/downloads/)
+Saknar du Python eller har 2.x behöver du ladda ner och installera åtminstone 3.5 från [Python.org](https://www.python.org/downloads/)
 
 ## 2. Ladda ner den senaste Verifierad-koden
 Har du ingen GIT-klient rekommenderas [Github Desktop](https://desktop.github.com/), den finns till Windows och Mac. När den är nedladdad och installerad går du till [detta projekts rot](https://github.com/Vastra-Gotalandsregionen/verifierad.nu), letar rätt på knappen "Clone or download" och klickar på den.
 
 En dialogruta kommer fråga dig var du vill spara ner allt. Välj något logiskt ställe. Nu har du all kod och dokumentation där du valde att lägga det på din egen dator.
+
+## 2.1 Beroenden för Verifierad-koden
+Verifierad.nu förutsätter att du har vissa extrafunktioner installerade. En uppdaterad lista hittar du i filen _requirements.txt_, men till att börja med bör du installera nedan. Starta kommandoprompten på Windows eller Terminal på Macos/Linux och kör följande kommandon:
+
+- pip install schedule
+- pip install beautifulsoup4
+- pip install requests
 
 ## 3. Samla in adresser du vill analysera
 Det finns två huvudsakliga metoder för att samla in många adresser. Enklast är om webbplatsen ifråga har en sitemap, i annat fall kan man använda tillägg för webbläsaren.
@@ -38,8 +45,8 @@ Tillvägagångssättet är att du söker upp den sidan på webbplatsen som har f
 
 Du som kör med webbläsaren Chrome kan använda tillägget [Link Klipper](https://chrome.google.com/webstore/detail/link-klipper-extract-all/fahollcgofmpnehocdgofnhkkchiekoo) för att fånga in adresser. Kör du Firefox funkar [Link Gopher](https://addons.mozilla.org/en-US/firefox/addon/link-gopher/?src=search) bra. Link Gopher är att föredra då den ger dig enbart adresserna, Link Klipper ger dig även länktexten vilket i detta fallet mest är i vägen och måste städas bort.
 
-## 4. Hämta API-nyckel hos Googles API Console
-Skapa ett projekt hos [Googles API Console (IAM & Admin)](https://console.developers.google.com/dcredirect/). I biblioteket med APIer som Google erbjuder väljer du "PageSpeed Insights API". Leta upp projektets "Credentials", det du är ute efter är en lång sträng med text och siffror. Liknande nedan:
+## 4. Hämta API-nycklar
+Skapa ett projekt hos [Googles API Console (IAM & Admin)](https://console.developers.google.com/dcredirect/). I biblioteket med APIer som Google erbjuder väljer du "PageSpeed Insights API", "Google Search Console URL Testing Tools API" eller vilket API du nu vill anropa. Leta upp projektets "Credentials", det du är ute efter är en lång sträng med text och siffror. Liknande nedan:
 
 > AIzaSyAgBT5Bq29DmCan0OsEWR0eecHz4BGZ69E
 
@@ -52,13 +59,9 @@ Förslag på redigeringsprogram är [Sublime Text](https://www.sublimetext.com/3
 
 ### Redigera filen *_privatekeys.py*
 Om du ska anropa något av Googles APIer (behövs inte för HTTP-testet) behöver du göra en liten justering.  
-I variablen *googlePageSpeedApiKey* eller *googleMobileFriendlyApiKey* (mellan citationstecknen) anger du den kod du fått via Google API Console.
+I variablen *googlePageSpeedApiKey* eller *googleMobileFriendlyApiKey* (mellan citationstecknen) anger du den kod du fått via Google API Console. 
 
-### Redigera filen *default.py*
-I slutet på filen hittar du en rad likt nedan:  
-> oneOffProcess('ÄNDRA-MIG.txt')
-
-La du din fil med adresser i samma mapp som Pythonfilen ändrar du *ÄNDRA-MIG.txt* till filens namn.
+För Twitter-integration kollar du in [Twitter Apps](https://apps.twitter.com/), skapar en ny app och letar upp de fyra uppgifterna som behövs till _privatekeys.py
 
 ## 6. Köra Python-skriptet
 Kör du Windows och inte är van vid kommandoprompten kan du behöva läsa på lite. Här finns en [nybörjarguide till Windows kommandoprompt](http://www.online-tech-tips.com/computer-tips/how-to-use-dos-command-prompt/). Det du behöver kunna för detta är primärt att navigera mellan olika mappar på din dator.
@@ -67,7 +70,7 @@ Kör du Windows och inte är van vid kommandoprompten kan du behöva läsa på l
 2. Navigera dig fram till mappen där du la Python-filerna från Github.
 3. Kör kommandot "python default.py" fast utan citationstecken och tryck på Enter-tangenten.
 
-Det som ska hända nu är att det rasslar förbi en massa logginformation där skriptet försöker berätta för dig vad som händer, om skriptet tycker att den lyckas med sina förehavanden eller inte. Förhoppningsvis kommer du hitta en ny fil i mappen du la Python-filerna, det är en så kallad CSV-fil. Det innebär att den innehåller en massa strukturerad information som du kan öppna i ett kalkylprogram eller om du har analysprogram.
+Det som ska hända nu är att det rasslar förbi en massa logginformation där skriptet försöker berätta för dig vad som händer, om skriptet tycker att den lyckas med sina förehavanden eller inte. Eventuellt kommer du hitta nya filer i mappen du la Python-filerna, en så kallad CSV-fil. Det innebär att den innehåller en massa strukturerad information som du kan öppna i ett kalkylprogram eller om du har analysprogram.
 
 Saknar du program för att öppna CSV-filer (kommaseparerade filer) kan du gratis ladda ner [LibreOffice](https://sv.libreoffice.org/ladda-ner-libreoffice/) där det finns ett kalkylprogram, öppna det som en vanlig textfil eller om du vill visualisera det kan du köra testversioner av [Qlik](http://www.qlik.com/) eller [Tableau Public](https://public.tableau.com).
 
