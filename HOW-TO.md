@@ -13,9 +13,11 @@ En dialogruta kommer fråga dig var du vill spara ner allt. Välj något logiskt
 ## 2.1 Beroenden för Verifierad-koden
 Verifierad.nu förutsätter att du har vissa extrafunktioner installerade. En uppdaterad lista hittar du i filen _requirements.txt_, men till att börja med bör du installera nedan. Starta kommandoprompten på Windows eller Terminal på Macos/Linux och kör följande kommandon:
 
-- pip install schedule
 - pip install beautifulsoup4
 - pip install requests
+- pip install https://github.com/andreasvc/readability/tarball/master
+
+Den sista är ifall du tänkt göra innehållstester med funktionen kallad content_check, exempelvis läsbarhet.
 
 ## 3. Samla in adresser du vill analysera
 Det finns två huvudsakliga metoder för att samla in många adresser. Enklast är om webbplatsen ifråga har en sitemap, i annat fall kan man använda tillägg för webbläsaren.
@@ -32,12 +34,8 @@ Det är det som anges som adress efter "Sitemap: " du är ute efter. Mata in den
 
 Har du fått en lista över flera sitemaps är det respektive adress som listas som är en unik sitemap. Ofta framgår det av namnet på respektive sitemap vad det är för innehåll den har. Exempelvis kan det vara en sitemap för bloggposter, en annan för artiklar, en tredje för FAQ. Klistra in adressen till respektive sitemap enligt nedan tips.
 
-#### Extrahera adresser ur en sitemap
-För att enkelt få ut adresserna ur en sitemap kan man använda Rob Hammonds webbtjänst [XML Sitemap Extractor](https://robhammond.co/tools/xml-extract). Klistra in adressen till sitemapen i fältet och klicka på knappen "Run report". Det som möter dig då är en tabell med adresser till sidor som finns i sitemapen.
-
-Markera hela tabellens innehåll och öppna ditt kalkylprogram. I kalkylprogrammet markerar du de två första kolumnerna och klistrar in resultatet från tabellen.
-
-För att sedan få ut endast kolumnen med adresserna markerar du den andra kolumnen (de med adresserna i), kopierar hela kolumnen och startar en textredigerare. Klistra in adresserna i textfilen, spara textfilen i samma mapp där du har Python-skripten.
+#### Använda en sitemap
+Du som har en eller flera sitemaps kan du använda funktioner som _oneOffFromSitemap_ och _checkSitemapsForNewUrls_ i _default.py_. Den första, _oneOffFromSitemap_, jobbar endast med en sitemap och du anger den du vill kolla manuellt, till skillnad från _checkSitemapsForNewUrls_ som läser i en textfil för att få reda på vilka sitemaps den ska jobba med.
 
 ### Hämta adresser via webbläsartillägg
 Om du inte lyckas fånga adresser med sitemap kan du istället samla in länkar direkt via webbläsaren. Nedan tipsas om tillägg.  
@@ -57,9 +55,9 @@ Denna kod ska du klistra in i nedan moment.
 ## 5. Redigera dina skript
 Förslag på redigeringsprogram är [Sublime Text](https://www.sublimetext.com/3) (Windows, Mac), [Atom](https://atom.io/) (Mac, Linux, Windows) eller [Notepad++](https://notepad-plus-plus.org/) (Windows).
 
-### Redigera filen *_privatekeys.py*
+### Redigera filen *_privatekeys_CHANGE-ME.py* och döp den till _privatekeys.py
 Om du ska anropa något av Googles APIer (behövs inte för HTTP-testet) behöver du göra en liten justering.  
-I variablen *googlePageSpeedApiKey* eller *googleMobileFriendlyApiKey* (mellan citationstecknen) anger du den kod du fått via Google API Console. 
+I variabeln *googlePageSpeedApiKey* eller *googleMobileFriendlyApiKey* (mellan citationstecknen) anger du den kod du fått via Google API Console. 
 
 För Twitter-integration kollar du in [Twitter Apps](https://apps.twitter.com/), skapar en ny app och letar upp de fyra uppgifterna som behövs till _privatekeys.py
 
@@ -70,7 +68,7 @@ Kör du Windows och inte är van vid kommandoprompten kan du behöva läsa på l
 2. Navigera dig fram till mappen där du la Python-filerna från Github.
 3. Kör kommandot "python default.py" fast utan citationstecken och tryck på Enter-tangenten.
 
-Det som ska hända nu är att det rasslar förbi en massa logginformation där skriptet försöker berätta för dig vad som händer, om skriptet tycker att den lyckas med sina förehavanden eller inte. Eventuellt kommer du hitta nya filer i mappen du la Python-filerna, en så kallad CSV-fil. Det innebär att den innehåller en massa strukturerad information som du kan öppna i ett kalkylprogram eller om du har analysprogram.
+Det som ska hända nu är att det rasslar förbi en massa logginformation där skriptet försöker berätta för dig vad som händer, om skriptet tycker att den lyckas med sina förehavanden eller inte. Eventuellt kommer du hitta nya filer i mappen du la Python-filerna, en så kallad CSV-fil. Det innebär att den innehåller en massa strukturerad information som du kan öppna i ett kalkylprogram eller om du har analysprogram. Dessa filer hamnar i mappen *rapporter*.
 
 Saknar du program för att öppna CSV-filer (kommaseparerade filer) kan du gratis ladda ner [LibreOffice](https://sv.libreoffice.org/ladda-ner-libreoffice/) där det finns ett kalkylprogram, öppna det som en vanlig textfil eller om du vill visualisera det kan du köra testversioner av [Qlik](http://www.qlik.com/) eller [Tableau Public](https://public.tableau.com).
 
