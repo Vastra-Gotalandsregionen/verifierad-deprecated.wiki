@@ -10,3 +10,7 @@ Denna funktion är användbar för att kolla långa listor av domäner, eller gr
 
 ## 0.3 Hämta webbadresser från sitemaps + beroende av biblioteket Beautiful Soup (i alpha)
 [Beautiful Soup 4](https://www.crummy.com/software/BeautifulSoup/) används för att bearbeta HTML/XML-filer och används i filen _helper.py_ och endast i funktionen _fetchUrlsFromSitemap()_.
+
+## 0.4 Google Lighthouse istället för Pagespeed (2020-06-09)
+Google stängde av version 4 av Pagespeed Insights API:et i maj så nu används version 5, alltså Lighthouse.  
+Numera finns helt andra mätetal och betyget mellan 0-100 är borta. En rekommenderad ersättare till betyget/score är *observedSpeedIndex*, det kan lite slarvigt översättas med antalet millisekunder innan webbsidan börjar visa upp sig.
